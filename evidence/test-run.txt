@@ -1,0 +1,34 @@
+$ python -m unittest discover -s tests -t . -v
+# 2026-11-26T20:26:20+08:00
+test_ac1_sample_40_covers_types (tests.test_acceptance.TestAc1Naming.test_ac1_sample_40_covers_types) ... ok
+test_amount_diff_classified (tests.test_acceptance.TestDiffLocatable.test_amount_diff_classified) ... ok
+test_date_truncation_classified (tests.test_acceptance.TestDiffLocatable.test_date_truncation_classified) ... ok
+test_diff_has_contract_id (tests.test_acceptance.TestDiffLocatable.test_diff_has_contract_id) ... ok
+test_lost_field_classified (tests.test_acceptance.TestDiffLocatable.test_lost_field_classified) ... ok
+test_different_seed_different_sample (tests.test_acceptance.TestLcgDeterministic.test_different_seed_different_sample) ... ok
+test_same_seed_same_sample (tests.test_acceptance.TestLcgDeterministic.test_same_seed_same_sample) ... ok
+test_write_outputs_creates_files (tests.test_acceptance.TestOutputs.test_write_outputs_creates_files) ... ok
+test_occupancy_within_threshold (tests.test_acceptance.TestOverallComparison.test_occupancy_within_threshold) ... ok
+test_overall_diff_percent_written (tests.test_acceptance.TestOverallComparison.test_overall_diff_percent_written) ... ok
+test_receivable_over_threshold_detected (tests.test_acceptance.TestOverallComparison.test_receivable_over_threshold_detected) ... ok
+test_sample_count_is_40 (tests.test_acceptance.TestSample40.test_sample_count_is_40) ... ok
+test_sample_covers_multiple_types (tests.test_acceptance.TestSample40.test_sample_covers_multiple_types) ... ok
+test_sample_reproducible (tests.test_acceptance.TestSample40.test_sample_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.019s
+
+OK
+
+$ python run_check.py --mock --seed 20261126
+抽样 40 份合同（类型 5 种）→ 核对 40 条，差异 3 条
+整体比对：
+  occupancy_rate: 0.8200 → 0.8220  差异 0.2439%  [未超阈值]
+  receivable_total: 2667825.0000 → 2683527.6700  差异 0.5886%  [超阈值]
+分类： {'丢失': 2, '时间截断': 1}
+输出 → out/
+
+$ python run_check.py --mock --seed 20261127
+抽样 40 份合同（类型 5 种）→ 核对 40 条，差异 4 条
+整体比对：
+  occupancy_rate: 0.8200 → 0.8220  差异 0.2439%  [未超阈值]
